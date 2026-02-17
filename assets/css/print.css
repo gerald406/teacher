@@ -1,0 +1,159 @@
+/* ==========================================
+   Estilos para Impresión
+   ========================================== */
+
+@media print {
+    /* Ocultar elementos no necesarios */
+    .navbar,
+    .sidebar,
+    .btn,
+    .no-print,
+    .card-header .btn,
+    .breadcrumb {
+        display: none !important;
+    }
+
+    /* Ajustar layout */
+    body {
+        background: white !important;
+        font-size: 12pt;
+    }
+
+    .container-fluid,
+    .row,
+    .col-md-9,
+    .col-lg-10 {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Cards */
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+        page-break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+
+    .card-header {
+        background-color: #f0f0f0 !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000 !important;
+        padding: 10px !important;
+    }
+
+    .card-body {
+        padding: 10px !important;
+    }
+
+    /* Tables */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    th,
+    td {
+        border: 1px solid #000 !important;
+        padding: 8px !important;
+        font-size: 10pt;
+    }
+
+    th {
+        background-color: #f0f0f0 !important;
+        font-weight: bold !important;
+        text-align: left !important;
+    }
+
+    /* Badges */
+    .badge {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        background-color: transparent !important;
+        padding: 2px 6px !important;
+    }
+
+    /* Títulos */
+    h1, h2, h3, h4, h5, h6 {
+        color: #000 !important;
+        page-break-after: avoid;
+    }
+
+    /* Links */
+    a {
+        text-decoration: none !important;
+        color: #000 !important;
+    }
+
+    /* Saltos de página */
+    .page-break {
+        page-break-before: always;
+    }
+
+    .no-page-break {
+        page-break-inside: avoid;
+    }
+
+    /* Encabezado de impresión */
+    .print-header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+    }
+
+    .print-header h2 {
+        margin: 0;
+        font-size: 18pt;
+    }
+
+    .print-header p {
+        margin: 5px 0;
+        font-size: 10pt;
+    }
+
+    /* Pie de página */
+    .print-footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 9pt;
+        border-top: 1px solid #000;
+        padding-top: 5px;
+    }
+
+    /* Firmas */
+    .firma-section {
+        margin-top: 50px;
+        page-break-inside: avoid;
+    }
+
+    .firma-linea {
+        border-top: 1px solid #000;
+        width: 200px;
+        margin: 50px auto 5px;
+    }
+
+    .firma-texto {
+        text-align: center;
+        font-size: 10pt;
+    }
+}
