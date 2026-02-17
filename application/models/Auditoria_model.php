@@ -19,17 +19,18 @@ class Auditoria_model extends CI_Model
      */
     public function registrar($accion, $tabla, $registro_id = null, $datos_anteriores = null, $datos_nuevos = null)
     {
-        $CI =& get_instance();
+        //$CI =& get_instance();
         
         $datos = array(
-            'usuario_id' => $CI->session->userdata('usuario_id'),
+            'usuario_id' => $this->session->userdata('usuario_id'),
             'accion' => $accion,
             'tabla' => $tabla,
             'registro_id' => $registro_id,
             'datos_anteriores' => $datos_anteriores ? json_encode($datos_anteriores) : null,
             'datos_nuevos' => $datos_nuevos ? json_encode($datos_nuevos) : null,
-            'ip_address' => $CI->input->ip_address(),
-            'user_agent' => $CI->input->user_agent(),
+            'ip_address' => $this->input->ip_address(),
+            'user_agent' => $this->input->user_agent(),
+            
             'created_at' => date('Y-m-d H:i:s')
         );
         

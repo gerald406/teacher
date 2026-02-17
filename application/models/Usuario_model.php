@@ -66,6 +66,17 @@ class Usuario_model extends CI_Model
     }
 
     /**
+     * Obtener usuario por email
+     */
+    public function obtener_por_gmail($gmail)
+    {
+        $this->db->where('gmail', $gmail);
+        $this->db->where('deleted_at IS NULL');
+        $query = $this->db->get($this->table);
+        return $query->row();
+    }
+
+    /**
      * Crear nuevo usuario
      */
     public function crear($datos)

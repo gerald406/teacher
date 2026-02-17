@@ -15,6 +15,8 @@ class Usuarios extends CI_Controller
         $this->auth_library->requerir_admin();
         $this->load->model('Usuario_model');
         $this->load->library('form_validation');
+
+        $this->load->helper('audit');
     }
 
     /**
@@ -48,12 +50,27 @@ class Usuarios extends CI_Controller
             if ($this->form_validation->run()) {
                 $datos = array(
                     'gmail' => $this->input->post('gmail'),
-                    'password' => password_hash($this->input->post('password'), PASSWORD_BCRYPT, ['cost' => 12]),
+                    'password' => $this->input->post('password'), // El modelo lo encriptará
                     'nombre_completo' => $this->input->post('nombre_completo'),
                     'rol' => $this->input->post('rol'),
                     'activo' => $this->input->post('activo') ? 1 : 0
                 );
-                
+
+                // ==========================================
+                // INICIO CÓDIGO DE DEBUG (CREAR)
+                // ==========================================
+                /* echo "<div style='background:#111; color:#0f0; padding:20px; font-family:monospace; margin:20px; border-radius:8px;'>";
+                echo "<h3>🛠️ DEBUG: CREACIÓN DE USUARIO</h3>";
+                echo "<strong>1. Contraseña capturada (texto plano):</strong> [" . $datos['password'] . "]<br>";
+                echo "<strong>2. Longitud de la contraseña:</strong> " . strlen($datos['password']) . " caracteres<br>";
+                echo "<strong>3. Hash de simulación (Bcrypt):</strong> " . password_hash($datos['password'], PASSWORD_BCRYPT, ['cost' => 12]) . "<br>";
+                echo "<strong>4. Datos que se enviarán al modelo:</strong><br><pre style='color:#0aa'>";
+                print_r($datos);
+                echo "</pre><br><strong style='color:red;'>El proceso se detuvo aquí para revisar. Borra o comenta este bloque para que el sistema guarde.</strong>";
+                echo "</div>";
+                die(); */
+
+
                 if ($this->Usuario_model->crear($datos)) {
                     auditar_creacion('usuarios', $this->db->insert_id(), $datos);
                     $this->session->set_flashdata('success', 'Usuario creado correctamente');
@@ -86,9 +103,10 @@ class Usuarios extends CI_Controller
             $this->form_validation->set_rules('gmail', 'Email', 'required|valid_email|max_length[100]');
             $this->form_validation->set_rules('nombre_completo', 'Nombre Completo', 'required|max_length[200]');
             $this->form_validation->set_rules('rol', 'Rol', 'required|in_list[admin,evaluador,visualizador]');
-            
+
             // Solo validar contraseña si se ingresó una nueva
-            if ($this->input->post('password')) {
+            $password_nueva = trim($this->input->post('password'));
+            if (!empty($password_nueva)) {
                 $this->form_validation->set_rules('password', 'Contraseña', 'min_length[6]');
                 $this->form_validation->set_rules('password_confirm', 'Confirmar Contraseña', 'matches[password]');
             }
@@ -109,12 +127,34 @@ class Usuarios extends CI_Controller
                         'rol' => $this->input->post('rol'),
                         'activo' => $this->input->post('activo') ? 1 : 0
                     );
-                    
-                    // Solo actualizar contraseña si se ingresó una nueva
-                    if ($this->input->post('password')) {
-                        $datos_nuevos['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT, ['cost' => 12]);
+
+                    // Solo actualizar contraseña si se ingresó una nueva (no vacía)
+                    $password_nueva = trim($this->input->post('password'));
+                    if (!empty($password_nueva)) {
+                        $datos_nuevos['password'] = $password_nueva; // El modelo lo encriptará
                     }
-                    
+
+                    // ==========================================
+                    // INICIO CÓDIGO DE DEBUG (EDITAR)
+                    // ==========================================
+                    /* echo "<div style='background:#111; color:#0f0; padding:20px; font-family:monospace; margin:20px; border-radius:8px;'>";
+                    echo "<h3>🛠️ DEBUG: EDICIÓN DE USUARIO</h3>";
+                    if (!empty($password_nueva)) {
+                        echo "<strong>1. Nueva contraseña (texto plano):</strong> [" . $password_nueva . "]<br>";
+                        echo "<strong>2. Longitud:</strong> " . strlen($password_nueva) . " caracteres<br>";
+                        echo "<strong>3. Hash de simulación:</strong> " . password_hash($password_nueva, PASSWORD_BCRYPT, ['cost' => 12]) . "<br>";
+                    } else {
+                        echo "<strong>1. Contraseña:</strong> [NO SE MODIFICÓ - SE MANTIENE LA ANTERIOR]<br>";
+                    }
+                    echo "<strong>4. Datos que se enviarán al modelo:</strong><br><pre style='color:#0aa'>";
+                    print_r($datos_nuevos);
+                    echo "</pre><br><strong style='color:red;'>El proceso se detuvo aquí. Borra o comenta esto para guardar.</strong>";
+                    echo "</div>";
+                    die(); */
+                    // ==========================================
+                    // FIN CÓDIGO DE DEBUG
+                    // ==========================================
+
                     if ($this->Usuario_model->actualizar($id, $datos_nuevos)) {
                         auditar_actualizacion('usuarios', $id, $datos_anteriores, $datos_nuevos);
                         $this->session->set_flashdata('success', 'Usuario actualizado correctamente');
