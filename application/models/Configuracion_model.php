@@ -115,4 +115,44 @@ class Configuracion_model extends CI_Model
         $query = $this->db->get();
         return $query->result();
     }
+
+    /**
+     * Obtener configuración por ID
+     */
+    public function obtener($id)
+    {
+        $this->db->where('id', $id);
+        $query = $this->db->get($this->table);
+        return $query->row();
+    }
+
+    /**
+     * Crear nueva asignación
+     */
+    public function crear($datos)
+    {
+        $datos['created_at'] = date('Y-m-d H:i:s');
+        return $this->db->insert($this->table, $datos);
+    }
+
+    /**
+     * Actualizar asignación
+     */
+    public function actualizar($id, $datos)
+    {
+        $datos['updated_at'] = date('Y-m-d H:i:s');
+        $this->db->where('id', $id);
+        return $this->db->update($this->table, $datos);
+    }
+
+    /**
+     * Verificar si existe una asignación
+     */
+    public function existe_asignacion($usuario_id, $plaza_id)
+    {
+        $this->db->where('usuario_id', $usuario_id);
+        $this->db->where('plaza_id', $plaza_id);
+        $query = $this->db->get($this->table);
+        return $query->num_rows() > 0;
+    }
 }

@@ -146,6 +146,9 @@ class Plazas extends CI_Controller
      */
     public function delete($id)
     {
+        // Configurar respuesta como JSON
+        $this->output->set_content_type('application/json');
+        
         $this->auth_library->requerir_admin();
         
         $plaza = $this->Plaza_model->obtener($id);

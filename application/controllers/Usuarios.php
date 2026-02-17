@@ -177,24 +177,32 @@ class Usuarios extends CI_Controller
      */
     public function delete($id)
     {
+        // Configurar respuesta como JSON
+        header('Content-Type: application/json');
+
+        // Deshabilitar vistas automáticas
+        $this->output->set_content_type('application/json');
+
         $usuario = $this->Usuario_model->obtener($id);
         
         if (!$usuario) {
             echo json_encode(array('success' => false, 'message' => 'Usuario no encontrado'));
-            return;
+            exit();
         }
-        
+
         // No permitir eliminar el propio usuario
         if ($usuario->id == $this->session->userdata('usuario_id')) {
             echo json_encode(array('success' => false, 'message' => 'No puede eliminar su propio usuario'));
-            return;
+            exit();
         }
         
         if ($this->Usuario_model->eliminar($id)) {
             auditar_eliminacion('usuarios', $id, (array) $usuario);
             echo json_encode(array('success' => true, 'message' => 'Usuario eliminado correctamente'));
+            exit();
         } else {
             echo json_encode(array('success' => false, 'message' => 'Error al eliminar el usuario'));
+            exit();
         }
     }
 

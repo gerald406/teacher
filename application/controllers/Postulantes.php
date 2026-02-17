@@ -166,6 +166,9 @@ class Postulantes extends CI_Controller
      */
     public function delete($id)
     {
+        // Configurar respuesta como JSON
+        $this->output->set_content_type('application/json');
+        
         $postulante = $this->Postulante_model->obtener($id);
         
         if (!$postulante) {
