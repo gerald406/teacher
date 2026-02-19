@@ -138,4 +138,47 @@ class Plaza_model extends CI_Model
         
         return $stats;
     }
+
+    /**
+     * Listar todas las plazas (alias de obtener_todas)
+     */
+    public function listar()
+    {
+        return $this->obtener_todas();
+    }
+
+    /**
+     * Obtener programas de estudios únicos
+     */
+    public function obtener_programas_unicos()
+    {
+        $this->db->select('programa_estudios');
+        $this->db->distinct();
+        $this->db->where('deleted_at IS NULL');
+        $this->db->where('programa_estudios IS NOT NULL');
+        $this->db->where('programa_estudios !=', '');
+        $this->db->order_by('programa_estudios', 'ASC');
+        $query = $this->db->get($this->table);
+        return $query->result();
+    }
+
+    /**
+     * Filtrar plazas por código Nexus y/o programa
+     */
+    public function filtrar($codigo_nexus = null, $programa = null)
+    {
+        $this->db->where('deleted_at IS NULL');
+
+        if ($codigo_nexus) {
+            $this->db->where('codigo', $codigo_nexus);
+        }
+
+        if ($programa) {
+            $this->db->where('programa_estudios', $programa);
+        }
+
+        $this->db->order_by('codigo', 'ASC');
+        $query = $this->db->get($this->table);
+        return $query->result();
+    }
 }
